@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────
+#  Autonomous SWE Agent Configuration
+# ─────────────────────────────────────────────
+
+model:
+  provider: "openai"                    # "openai" or "anthropic"
+  name: "gpt-4o"                        # model identifier
+  temperature: 0.2                      # low temperature for precise code generation
+  max_tokens: 4096                      # max tokens per LLM call
+
+agent:
+  max_retries: 3                        # max self-reflection attempts per issue
+  max_context_files: 10                 # max files to include in LLM context
+  max_context_tokens: 12000             # approximate token budget for code context
+  workspace_dir: "./workspace"          # where repos are cloned
+
+localization:
+  max_files_to_rank: 50                 # max files to consider during ranking
+  keyword_weight: 0.4                   # weight for keyword-based file ranking
+  structural_weight: 0.6               # weight for AST-based structural ranking
+  supported_extensions:                 # file types to analyze
+    - ".py"
+    - ".js"
+    - ".ts"
+    - ".java"
+    - ".go"
+    - ".rs"
+
+sandbox:
+  image: "python:3.11-slim"             # default Docker image
+  timeout: 300                          # max seconds per test run
+  memory_limit: "1g"                    # container memory limit
+  network_disabled: true                # disable network for security
+  install_command: "pip install -e ."   # command to install the project
+
+github:
+  token_env_var: "GITHUB_TOKEN"         # environment variable for GitHub token
+  clone_depth: 1                        # shallow clone depth (0 = full clone)
+
+evaluation:
+  dataset: "princeton-nlp/SWE-bench_Verified"
+  split: "test"
+  max_workers: 4
+  predictions_dir: "./predictions"

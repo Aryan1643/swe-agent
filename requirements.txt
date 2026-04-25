@@ -1,0 +1,24 @@
+# Core orchestration
+langgraph>=1.1.0
+langchain-core>=0.3.0
+langchain-openai>=0.3.0
+
+# AST parsing
+tree-sitter>=0.23.0
+tree-sitter-python>=0.23.0
+
+# Docker sandbox
+docker>=7.0.0
+
+# GitHub integration
+PyGithub>=2.3.0
+GitPython>=3.1.40
+
+# SWE-bench evaluation
+datasets>=2.18.0
+swebench>=2.0.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.66.0
+rich>=13.0.0
